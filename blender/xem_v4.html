@@ -80,9 +80,9 @@
     <button onclick="setView('top')">Từ trên xuống</button>
     <button id="btnRoof" onclick="toggleLayer('roof')">Ẩn Mái</button>
     <button id="btnF2" onclick="toggleLayer('f2')">Ẩn Tầng 2</button>
-    <button id="btnInfo" class="active" onclick="toggleInfo()">Thông số</button>
+    <button id="btnInfo" onclick="toggleInfo()">Thông số</button>
   </div>
-  <div id="infoPanel">
+  <div id="infoPanel" class="hidden">
     <div class="info-header">
       <span class="info-title">Thông số nhà V4</span>
       <button class="info-close" onclick="toggleInfo()" aria-label="Đóng">×</button>
@@ -217,11 +217,6 @@
       const isHidden = panel.classList.toggle('hidden');
       btn.classList.toggle('active', !isHidden);
     };
-
-    // Trên màn hình mobile mặc định ẩn bảng thông số cho thoáng, bấm nút "Thông số" để bật
-    if (window.innerWidth <= 768) {
-      window.toggleInfo();
-    }
 
     addEventListener('resize', () => {
       camera.aspect = innerWidth / innerHeight;
