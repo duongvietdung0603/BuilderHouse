@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Xem nhà 2 tầng V4 (Three.js)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #cfe2f7; }
+    #ui {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: 8px; max-width: 92vw;
+    }
+    button {
+      padding: 8px 13px; border: none; border-radius: 8px; cursor: pointer;
+      background: rgba(20, 24, 31, 0.82); color: #fff; font-size: 13px; font-weight: 500;
+      backdrop-filter: blur(6px); transition: background 0.15s;
+    }
+    button:hover { background: rgba(37, 99, 235, 0.92); }
+    button.active { background: #2563eb; }
+    #status {
+      position: fixed; bottom: 14px; left: 14px; z-index: 10;
+      padding: 6px 12px; border-radius: 8px; background: rgba(20, 24, 31, 0.72);
+      color: #e5e7eb; font-size: 12px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="ui">
+    <button onclick="setView('persp')">Toàn cảnh</button>
+    <button onclick="setView('front')">Mặt tiền</button>
+    <button onclick="setView('top')">Từ trên xuống</button>
+    <button id="btnRoof" onclick="toggleLayer('roof')">Ẩn Mái</button>
+    <button id="btnF2" onclick="toggleLayer('f2')">Ẩn Tầng 2</button>
+  </div>
+  <div id="status">Đang tải nha_2tang_v4.glb...</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xcfe2f7);
+
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.88;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+
+    // Ánh sáng cân bằng, giữ màu rõ nét và không bị cháy sáng
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8d9b87, 0.72));
+    const dir1 = new THREE.DirectionalLight(0xfff5e4, 0.95);
+    dir1.position.set(16, 24, 18);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xcfe0ff, 0.35);
+    dir2.position.set(-14, 12, -16);
+    scene.add(dir2);
+
+    const layers = { roof: [], f2: [] };
+    const hidden = { roof: false, f2: false };
+
+    const loader = new GLTFLoader();
+    loader.load('./nha_2tang_v4.glb', (gltf) => {
+      const root = gltf.scene;
+      scene.add(root);
+
+      const box = new THREE.Box3();
+      root.traverse((obj) => {
+        // Tắt đèn công suất cao xuất từ Blender để không bị cháy trắng
+        if (obj.isLight) {
+          obj.visible = false;
+          return;
+        }
+        if (!obj.isMesh) return;
+        box.setFromObject(obj);
+        // Trong Three.js (Y hướng lên): Mái > 6.8m, Tầng 2 > 3.65m
+        if (box.min.y > 6.8) layers.roof.push(obj);
+        else if (box.min.y > 3.65) layers.f2.push(obj);
+      });
+
+      window.setView('persp');
+      document.getElementById('status').textContent = 'Kéo chuột trái để xoay · Cuộn để zoom · Chuột phải để dịch chuyển';
+    }, undefined, (err) => {
+      document.getElementById('status').textContent = 'Lỗi tải file GLB: ' + err.message;
+    });
+
+    window.setView = (mode) => {
+      if (mode === 'persp') {
+        camera.position.set(14, 12, 10);
+        controls.target.set(3, 3, -9);
+      } else if (mode === 'front') {
+        camera.position.set(3, 4.5, 13);
+        controls.target.set(3, 3.5, -5);
+      } else if (mode === 'top') {
+        camera.position.set(3, 28, -9.5);
+        controls.target.set(3, 0, -9.6);
+      }
+      controls.update();
+    };
+
+    window.toggleLayer = (key) => {
+      hidden[key] = !hidden[key];
+      layers[key].forEach((o) => { o.visible = !hidden[key]; });
+      const btn = document.getElementById(key === 'roof' ? 'btnRoof' : 'btnF2');
+      btn.classList.toggle('active', hidden[key]);
+      btn.textContent = (hidden[key] ? 'Hiện ' : 'Ẩn ') + (key === 'roof' ? 'Mái' : 'Tầng 2');
+    };
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

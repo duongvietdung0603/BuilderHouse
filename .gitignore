@@ -1,0 +1,10 @@
+# Chỉ đưa lên git: README, file blend, viewer html và glb của viewer.
+# Mọi thứ khác (ảnh, video, frame, script, cache) đều bị bỏ qua.
+*
+!.gitignore
+!README.md
+!blender/
+blender/*
+!blender/nha_2tang_v4.blend
+!blender/nha_2tang_v4.glb
+!blender/xem_v4.html
