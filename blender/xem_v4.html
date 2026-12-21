@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Xem nhà 2 tầng V4 (Three.js)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,6 +45,24 @@
     .spec-row span:first-child { color: #d1d5db; }
     .spec-row span:last-child { font-weight: 600; color: #fff; text-align: right; }
     .spec-total span:last-child { color: #fde047; }
+    .info-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .info-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .info-close {
+      padding: 2px 8px; font-size: 15px; line-height: 1.2;
+      background: rgba(255, 255, 255, 0.14); border-radius: 6px;
+    }
+    @media (max-width: 768px) {
+      #ui { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      button { padding: 7px 10px; font-size: 12px; }
+      #infoPanel {
+        top: auto; bottom: 12px; left: 10px; right: 10px;
+        width: auto; max-height: 55vh;
+      }
+      #status { display: none; }
+    }
   </style>
   <script type="importmap">
     {
@@ -64,13 +83,32 @@
     <button id="btnInfo" class="active" onclick="toggleInfo()">Thông số</button>
   </div>
   <div id="infoPanel">
-    <h3>Diện tích</h3>
+    <div class="info-header">
+      <span class="info-title">Thông số nhà V4</span>
+      <button class="info-close" onclick="toggleInfo()" aria-label="Đóng">×</button>
+    </div>
+    <h3>Diện tích đất & sân</h3>
     <div class="spec-row spec-total"><span>Tổng diện tích đất</span><span>99.40 m²</span></div>
-    <div class="spec-row"><span>Sân trước (3.00 m)</span><span>17.54 m²</span></div>
-    <div class="spec-row"><span>Sân sau (2.00 m)</span><span>8.12 m²</span></div>
-    <div class="spec-row"><span>Sàn xây dựng Tầng 1</span><span>73.73 m²</span></div>
-    <div class="spec-row"><span>Sàn Tầng 2 + Ban công</span><span>91.27 m²</span></div>
-    <div class="spec-row spec-total"><span>Tổng sàn (T1 + T2)</span><span>~165.0 m²</span></div>
+    <div class="spec-row"><span>Sân trước</span><span>17.54 m²</span></div>
+    <div class="spec-row"><span>Sân sau</span><span>8.12 m²</span></div>
+
+    <h3>Diện tích phòng — Tầng 1</h3>
+    <div class="spec-row"><span>Phòng khách</span><span>≈ 15.5 m²</span></div>
+    <div class="spec-row"><span>Bếp + ăn</span><span>≈ 16.4 m²</span></div>
+    <div class="spec-row"><span>Cầu thang + lối đi quanh</span><span>≈ 6.4 m²</span></div>
+    <div class="spec-row"><span>Phòng ngủ 1</span><span>14.28 m²</span></div>
+    <div class="spec-row"><span>WC 1</span><span>5.34 m²</span></div>
+    <div class="spec-row"><span>Lối đi (cạnh trái)</span><span>6.70 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T1</span><span>≈ 64.6 m²</span></div>
+
+    <h3>Diện tích phòng — Tầng 2</h3>
+    <div class="spec-row"><span>Không gian thờ</span><span>16.66 m²</span></div>
+    <div class="spec-row"><span>Phòng ngủ 2</span><span>19.64 m²</span></div>
+    <div class="spec-row"><span>Phòng ngủ 3</span><span>11.52 m²</span></div>
+    <div class="spec-row"><span>WC 2</span><span>5.34 m²</span></div>
+    <div class="spec-row"><span>Lối đi 2</span><span>5.09 m²</span></div>
+    <div class="spec-row"><span>Ban công</span><span>17.54 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 58.3 m²</span></div>
 
     <h3>Kích thước khu đất</h3>
     <div class="spec-row"><span>Mặt tiền (rộng trước)</span><span>6.00 m</span></div>
@@ -83,11 +121,6 @@
     <div class="spec-row"><span>Mặt hậu nhà (tại y=17.96m)</span><span>4.16 m</span></div>
     <div class="spec-row"><span>Tường trái (thẳng)</span><span>14.96 m</span></div>
     <div class="spec-row"><span>Tường phải (xéo)</span><span>15.04 m</span></div>
-
-    <h3>Chiều cao tầng</h3>
-    <div class="spec-row"><span>Tầng 1</span><span>3.40 m</span></div>
-    <div class="spec-row"><span>Tầng 2</span><span>3.30 m</span></div>
-    <div class="spec-row"><span>Đỉnh mái (tổng cao)</span><span>~8.90 m</span></div>
   </div>
   <div id="status">Đang tải nha_2tang_v4.glb...</div>
 
@@ -184,6 +217,11 @@
       const isHidden = panel.classList.toggle('hidden');
       btn.classList.toggle('active', !isHidden);
     };
+
+    // Trên màn hình mobile mặc định ẩn bảng thông số cho thoáng, bấm nút "Thông số" để bật
+    if (window.innerWidth <= 768) {
+      window.toggleInfo();
+    }
 
     addEventListener('resize', () => {
       camera.aspect = innerWidth / innerHeight;
