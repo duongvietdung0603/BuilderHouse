@@ -3,6 +3,7 @@
 *
 !.gitignore
 !README.md
+!index.html
 !blender/
 blender/*
 !blender/nha_2tang_v4.blend
