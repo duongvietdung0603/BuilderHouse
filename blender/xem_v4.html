@@ -22,6 +22,28 @@
       padding: 6px 12px; border-radius: 8px; background: rgba(20, 24, 31, 0.72);
       color: #e5e7eb; font-size: 12px;
     }
+    #infoPanel {
+      position: fixed; top: 60px; right: 14px; z-index: 10;
+      width: 280px; max-height: calc(100vh - 80px); overflow-y: auto;
+      padding: 14px 16px; border-radius: 12px;
+      background: rgba(17, 24, 39, 0.86); color: #f3f4f6;
+      backdrop-filter: blur(8px); font-size: 12.5px; line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    #infoPanel.hidden { display: none; }
+    #infoPanel h3 {
+      font-size: 13px; font-weight: 700; color: #93c5fd;
+      margin: 10px 0 4px; padding-bottom: 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #infoPanel h3:first-child { margin-top: 0; }
+    .spec-row {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 2px 0;
+    }
+    .spec-row span:first-child { color: #d1d5db; }
+    .spec-row span:last-child { font-weight: 600; color: #fff; text-align: right; }
+    .spec-total span:last-child { color: #fde047; }
   </style>
   <script type="importmap">
     {
@@ -39,6 +61,33 @@
     <button onclick="setView('top')">Từ trên xuống</button>
     <button id="btnRoof" onclick="toggleLayer('roof')">Ẩn Mái</button>
     <button id="btnF2" onclick="toggleLayer('f2')">Ẩn Tầng 2</button>
+    <button id="btnInfo" class="active" onclick="toggleInfo()">Thông số</button>
+  </div>
+  <div id="infoPanel">
+    <h3>Diện tích</h3>
+    <div class="spec-row spec-total"><span>Tổng diện tích đất</span><span>99.40 m²</span></div>
+    <div class="spec-row"><span>Sân trước (3.00 m)</span><span>17.54 m²</span></div>
+    <div class="spec-row"><span>Sân sau (2.00 m)</span><span>8.12 m²</span></div>
+    <div class="spec-row"><span>Sàn xây dựng Tầng 1</span><span>73.73 m²</span></div>
+    <div class="spec-row"><span>Sàn Tầng 2 + Ban công</span><span>91.27 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn (T1 + T2)</span><span>~165.0 m²</span></div>
+
+    <h3>Kích thước khu đất</h3>
+    <div class="spec-row"><span>Mặt tiền (rộng trước)</span><span>6.00 m</span></div>
+    <div class="spec-row"><span>Mặt hậu (rộng sau)</span><span>3.96 m</span></div>
+    <div class="spec-row"><span>Cạnh trái (thẳng)</span><span>19.96 m</span></div>
+    <div class="spec-row"><span>Cạnh phải (xéo)</span><span>20.06 m</span></div>
+
+    <h3>Chiều dài tường nhà</h3>
+    <div class="spec-row"><span>Mặt tiền nhà (tại y=3m)</span><span>5.69 m</span></div>
+    <div class="spec-row"><span>Mặt hậu nhà (tại y=17.96m)</span><span>4.16 m</span></div>
+    <div class="spec-row"><span>Tường trái (thẳng)</span><span>14.96 m</span></div>
+    <div class="spec-row"><span>Tường phải (xéo)</span><span>15.04 m</span></div>
+
+    <h3>Chiều cao tầng</h3>
+    <div class="spec-row"><span>Tầng 1</span><span>3.40 m</span></div>
+    <div class="spec-row"><span>Tầng 2</span><span>3.30 m</span></div>
+    <div class="spec-row"><span>Đỉnh mái (tổng cao)</span><span>~8.90 m</span></div>
   </div>
   <div id="status">Đang tải nha_2tang_v4.glb...</div>
 
@@ -127,6 +176,13 @@
       if (key === 'f2' && nextHide) {
         applyLayer('roof', true);
       }
+    };
+
+    window.toggleInfo = () => {
+      const panel = document.getElementById('infoPanel');
+      const btn = document.getElementById('btnInfo');
+      const isHidden = panel.classList.toggle('hidden');
+      btn.classList.toggle('active', !isHidden);
     };
 
     addEventListener('resize', () => {
