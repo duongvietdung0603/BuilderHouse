@@ -113,12 +113,20 @@
       controls.update();
     };
 
-    window.toggleLayer = (key) => {
-      hidden[key] = !hidden[key];
-      layers[key].forEach((o) => { o.visible = !hidden[key]; });
+    const applyLayer = (key, hide) => {
+      hidden[key] = hide;
+      layers[key].forEach((o) => { o.visible = !hide; });
       const btn = document.getElementById(key === 'roof' ? 'btnRoof' : 'btnF2');
-      btn.classList.toggle('active', hidden[key]);
-      btn.textContent = (hidden[key] ? 'Hiện ' : 'Ẩn ') + (key === 'roof' ? 'Mái' : 'Tầng 2');
+      btn.classList.toggle('active', hide);
+      btn.textContent = (hide ? 'Hiện ' : 'Ẩn ') + (key === 'roof' ? 'Mái' : 'Tầng 2');
+    };
+
+    window.toggleLayer = (key) => {
+      const nextHide = !hidden[key];
+      applyLayer(key, nextHide);
+      if (key === 'f2' && nextHide) {
+        applyLayer('roof', true);
+      }
     };
 
     addEventListener('resize', () => {
