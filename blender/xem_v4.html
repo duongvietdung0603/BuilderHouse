@@ -154,6 +154,7 @@
     <div class="spec-row"><span>Tai sàn nhà chính (0.40 m)</span><span>2.27 m²</span></div>
     <div class="spec-row"><span>Ban công (khối riêng 4 cột)</span><span>17.37 m²</span></div>
     <div class="spec-row"><span>Bậc xuống ban công</span><span>15 cm</span></div>
+    <div class="spec-row"><span>Lan can (tính từ tai sàn / ban công)</span><span>1.10 / 1.25 m</span></div>
     <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 55.2 m²</span></div>
 
     <h3>Kích thước khu đất</h3>
@@ -338,6 +339,8 @@
       f1 += poly([[3.68, 6.15], [xR(6.15) - 0.20, 6.15], [xR(7.95) - 0.20, 7.95], [3.68, 7.95]], '#e2e8f0', '#94a3b8', 1);
       // Tường bao Tầng 1
       f1 += poly([[0, 3.40], [xR(3.40), 3.40], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
+      // Tường kín nối nhà chính tới sát cột ban công (khe mềm 3 cm)
+      f1 += line(0.10, 3.00, 0.10, 3.40, '#0f172a', 9) + line(xR(3.00) - 0.10, 3.00, xR(3.40) - 0.10, 3.40, '#0f172a', 9);
       // Tường ngăn Tầng 1
       f1 += line(1.25, 11.06, 1.25, 17.85, '#1e293b', 3);
       f1 += line(1.25, 11.11, xR(11.11) - 0.1, 11.11, '#1e293b', 3);
