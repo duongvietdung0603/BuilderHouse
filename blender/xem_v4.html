@@ -78,14 +78,19 @@
       background: #fff; border-radius: 14px;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
-      padding: 16px 18px 18px; flex: 1 1 340px; max-width: 520px;
+      padding: 12px 14px 14px; flex: 0 1 auto;
     }
     .plan-card h2 {
-      font-size: 16px; font-weight: 700; color: #0f172a;
-      margin-bottom: 10px; text-align: center;
+      font-size: 15px; font-weight: 700; color: #0f172a;
+      margin-bottom: 8px; text-align: center;
     }
     .plan-card svg {
-      width: 100%; height: auto; display: block;
+      height: calc(100vh - 135px); width: auto; max-width: 100%;
+      display: block; margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .plan-card { width: 100%; }
+      .plan-card svg { height: auto; width: 100%; }
     }
   </style>
   <script type="importmap">
@@ -111,11 +116,11 @@
     <div class="plans-wrap">
       <div class="plan-card">
         <h2>MẶT BẰNG TẦNG 1</h2>
-        <svg id="svgF1" viewBox="0 0 440 1090" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="svgF1" viewBox="0 0 475 1090" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
       <div class="plan-card">
         <h2>MẶT BẰNG TẦNG 2</h2>
-        <svg id="svgF2" viewBox="0 0 440 1090" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="svgF2" viewBox="0 0 475 1090" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </div>
   </div>
@@ -282,11 +287,16 @@
         line(x1, y - 0.15, x1, y + 0.15, '#64748b', 1.2) +
         line(x2, y - 0.15, x2, y + 0.15, '#64748b', 1.2) +
         txt((x1 + x2) / 2, y - 0.35, label, 11, '#475569', '600');
-      const dimV = (x, y1, y2, label) =>
-        line(x, y1, x, y2, '#64748b', 1.2) +
-        line(x - 0.15, y1, x + 0.15, y1, '#64748b', 1.2) +
-        line(x - 0.15, y2, x + 0.15, y2, '#64748b', 1.2) +
-        txt(x - 0.42, (y1 + y2) / 2, label, 11, '#475569', '600', -90);
+      const dimV = (x, y1, y2, label, color = '#475569') =>
+        line(x, y1, x, y2, color, 1.2) +
+        line(x - 0.14, y1, x + 0.14, y1, color, 1.2) +
+        line(x - 0.14, y2, x + 0.14, y2, color, 1.2) +
+        txt(x + (x > 3 ? 0.36 : -0.40), (y1 + y2) / 2, label, 10.5, color, '600', -90);
+      const dimSeg = (x, y1, y2, label) =>
+        line(x, y1, x, y2, '#0284c7', 1.2) +
+        line(x - 0.12, y1, x + 0.12, y1, '#0284c7', 1.2) +
+        line(x - 0.12, y2, x + 0.12, y2, '#0284c7', 1.2) +
+        txt(x + 0.38, (y1 + y2) / 2, label, 10, '#0369a1', '700');
 
       const baseLot = () =>
         poly([[0, 0], [6.00, 0], [3.96, 19.96], [0, 19.96]], '#f1f5f9', '#94a3b8', 1.5, '6,4') +
@@ -322,17 +332,24 @@
       // Cửa chính & cổng
       f1 += line(1.85, 3.00, 5.15, 3.00, '#38bdf8', 6); // Cửa chính 4 cánh
       f1 += line(1.60, 0.00, 4.40, 0.00, '#f59e0b', 5); // Cổng
-      // Nhãn & diện tích Tầng 1
-      f1 += txt(2.90, 1.50, 'SÂN TRƯỚC', 12, '#92400e') + txt(2.90, 0.95, '17.54 m² (3.00 m)', 10, '#b45309', '500');
-      f1 += txt(2.85, 4.85, 'PHÒNG KHÁCH', 13) + txt(2.85, 4.25, '≈ 15.5 m²', 11, '#475569', '500');
-      f1 += txt(2.60, 7.05, 'CẦU THANG (≈ 6.4 m²)', 10, '#334155', '600');
-      f1 += txt(2.80, 9.65, 'BẾP + ĂN', 13) + txt(2.80, 9.05, '≈ 16.4 m²', 11, '#475569', '500');
-      f1 += txt(0.70, 14.40, 'LỐI ĐI (6.70 m²)', 10, '#475569', '600', -90);
-      f1 += txt(2.95, 12.15, 'WC 1', 12, '#0369a1') + txt(2.95, 11.65, '5.34 m²', 10, '#0284c7', '500');
-      f1 += txt(2.90, 15.60, 'PHÒNG NGỦ 1', 13, '#991b1b') + txt(2.90, 15.00, '14.28 m²', 11, '#b91c1c', '500');
-      f1 += txt(2.05, 19.10, 'SÂN SAU', 11, '#166534') + txt(2.05, 18.55, '8.12 m² (2.00 m)', 10, '#15803d', '500');
-      // Kích thước tường nhà bên phải
-      f1 += dimV(6.35, 3.00, 17.96, '14.96 m (Thân nhà)');
+      // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 1
+      f1 += txt(2.90, 1.75, 'SÂN TRƯỚC', 12, '#92400e') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#b45309', '600');
+      f1 += txt(2.85, 5.10, 'PHÒNG KHÁCH', 13) + txt(2.85, 4.55, '≈ 15.5 m²', 11, '#475569', '600') + txt(2.85, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
+      f1 += txt(2.60, 7.05, 'CẦU THANG (S 1.80 m)', 10, '#334155', '700');
+      f1 += txt(2.80, 9.95, 'BẾP + ĂN', 13) + txt(2.80, 9.40, '≈ 16.4 m²', 11, '#475569', '600') + txt(2.80, 8.85, 'R ~4.8 m × S 3.11 m', 9.5, '#0369a1', '600');
+      f1 += txt(0.70, 14.40, 'LỐI ĐI (R 1.00 m · 6.70 m²)', 9.5, '#475569', '600', -90);
+      f1 += txt(2.95, 12.28, 'WC 1 (5.34 m²)', 11, '#0369a1') + txt(2.95, 11.72, 'R ~3.3 m × S 1.63 m', 9.5, '#0284c7', '600');
+      f1 += txt(2.90, 15.80, 'PHÒNG NGỦ 1', 13, '#991b1b') + txt(2.90, 15.25, '14.28 m²', 11, '#b91c1c', '600') + txt(2.90, 14.70, 'R ~2.9 m × S 4.87 m', 9.5, '#0369a1', '600');
+      f1 += txt(2.05, 19.20, 'SÂN SAU', 11, '#166534') + txt(2.05, 18.65, '8.12 m² · sâu 2.00 m', 10, '#15803d', '600');
+      // Kích thước tường-tới-tường từng đoạn (bên phải)
+      f1 += dimSeg(6.30, 0.00, 3.00, '3.00m');
+      f1 += dimSeg(6.30, 3.20, 6.15, '2.95m');
+      f1 += dimSeg(6.30, 6.15, 7.95, '1.80m');
+      f1 += dimSeg(6.30, 7.95, 11.06, '3.11m');
+      f1 += dimSeg(6.30, 11.16, 12.79, '1.63m');
+      f1 += dimSeg(6.30, 12.89, 17.76, '4.87m');
+      f1 += dimSeg(6.30, 17.96, 19.96, '2.00m');
+      f1 += dimV(7.25, 3.00, 17.96, '14.96 m (Thân nhà)');
       document.getElementById('svgF1').innerHTML = f1;
 
       // --- TẦNG 2 ---
@@ -359,15 +376,22 @@
       // Cửa ban công & cửa sổ mặt tiền T2
       f2 += line(0.35, 3.00, 1.30, 3.00, '#38bdf8', 6); // Cửa ra ban công
       f2 += line(1.80, 3.00, 4.40, 3.00, '#0ea5e9', 6); // Cửa sổ mặt tiền
-      // Nhãn & diện tích Tầng 2
-      f2 += txt(2.90, 1.65, 'BAN CÔNG', 13, '#9a3412') + txt(2.90, 1.05, '17.54 m² (3.00 m)', 10, '#c2410c', '500');
-      f2 += txt(2.55, 4.85, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(2.55, 4.25, '16.66 m²', 11, '#a16207', '500');
-      f2 += txt(3.15, 6.92, 'LỖ THANG', 9.5, '#475569', '600');
-      f2 += txt(0.70, 10.25, 'LỐI ĐI (5.09 m²)', 10, '#475569', '600', -90);
-      f2 += txt(3.10, 9.65, 'PHÒNG NGỦ 3', 12, '#9d174d') + txt(3.10, 9.05, '11.52 m²', 11, '#be185d', '500');
-      f2 += txt(2.95, 12.15, 'WC 2', 12, '#0369a1') + txt(2.95, 11.65, '5.34 m²', 10, '#0284c7', '500');
-      f2 += txt(2.25, 15.60, 'PHÒNG NGỦ 2', 13, '#1e40af') + txt(2.25, 15.00, '19.64 m²', 11, '#2563eb', '500');
-      f2 += dimV(6.35, 3.00, 17.96, '14.96 m (Thân nhà)');
+      // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 2
+      f2 += txt(2.90, 1.75, 'BAN CÔNG', 13, '#9a3412') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#c2410c', '600');
+      f2 += txt(2.45, 5.10, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(2.45, 4.55, '16.66 m²', 11, '#a16207', '600') + txt(2.45, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
+      f2 += txt(3.15, 6.92, 'LỖ THANG (S 1.55 m)', 9.5, '#475569', '700');
+      f2 += txt(0.70, 10.25, 'LỐI ĐI (R 1.00 m · 5.09 m²)', 9.5, '#475569', '600', -90);
+      f2 += txt(3.10, 9.95, 'PHÒNG NGỦ 3', 12, '#9d174d') + txt(3.10, 9.40, '11.52 m²', 11, '#be185d', '600') + txt(3.10, 8.85, 'R ~3.5 m × S 3.26 m', 9.5, '#0369a1', '600');
+      f2 += txt(2.95, 12.28, 'WC 2 (5.34 m²)', 11, '#0369a1') + txt(2.95, 11.72, 'R ~3.3 m × S 1.63 m', 9.5, '#0284c7', '600');
+      f2 += txt(2.25, 15.80, 'PHÒNG NGỦ 2', 13, '#1e40af') + txt(2.25, 15.25, '19.64 m²', 11, '#2563eb', '600') + txt(2.25, 14.70, 'R ~4.0 m × S 4.87 m', 9.5, '#0369a1', '600');
+      // Kích thước tường-tới-tường từng đoạn (bên phải)
+      f2 += dimSeg(6.30, 0.00, 3.00, '3.00m');
+      f2 += dimSeg(6.30, 3.20, 6.15, '2.95m');
+      f2 += dimSeg(6.30, 6.15, 7.70, '1.55m');
+      f2 += dimSeg(6.30, 7.80, 11.06, '3.26m');
+      f2 += dimSeg(6.30, 11.16, 12.79, '1.63m');
+      f2 += dimSeg(6.30, 12.89, 17.76, '4.87m');
+      f2 += dimV(7.25, 3.00, 17.96, '14.96 m (Thân nhà)');
       document.getElementById('svgF2').innerHTML = f2;
     })();
 
