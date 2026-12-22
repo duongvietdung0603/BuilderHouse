@@ -154,6 +154,7 @@
     <div class="spec-row"><span>Lỗ thang chữ L</span><span>3.79 m²</span></div>
     <div class="spec-row"><span>Tai sàn nhà chính (0.40 m)</span><span>2.27 m²</span></div>
     <div class="spec-row"><span>Ban công (khối riêng 4 cột)</span><span>17.37 m²</span></div>
+    <div class="spec-row"><span>Bậc xuống ban công</span><span>15 cm</span></div>
     <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 58.4 m²</span></div>
 
     <h3>Kích thước khu đất</h3>
@@ -218,7 +219,7 @@
         box.setFromObject(obj);
         // Trong Three.js (Y hướng lên): Mái > 6.8m, Tầng 2 > 3.65m
         if (box.min.y > 6.8) layers.roof.push(obj);
-        else if (box.min.y > 3.65) layers.f2.push(obj);
+        else if (box.min.y > 3.65 || /^((San_BT|Dam)_ban_cong|Ong_thoat)/.test(obj.name)) layers.f2.push(obj); // ban công thấp hơn sàn T2 15 cm
       });
 
       window.setView('persp');
@@ -404,7 +405,7 @@
       f2 += line(1.25, 3.40, 3.85, 3.40, '#0ea5e9', 6); // Cửa sổ mặt tiền
       f2 += line(4.35, 3.40, 5.30, 3.40, '#38bdf8', 6); // Cửa ra ban công bên phải
       // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 2
-      f2 += txt(2.90, 1.75, 'BAN CÔNG (KHỐI RIÊNG)', 12, '#9a3412') + txt(2.90, 1.20, '17.37 m² · sâu 2.97 m · khe hở 3 cm', 10, '#c2410c', '600');
+      f2 += txt(2.90, 1.75, 'BAN CÔNG (KHỐI RIÊNG)', 12, '#9a3412') + txt(2.90, 1.20, '17.37 m² · sâu 2.97 m · khe hở 3 cm', 10, '#c2410c', '600') + txt(2.90, 0.70, '▼ thấp hơn sàn tầng 2: 15 cm (1 bậc)', 9.5, '#dc2626', '700');
       f2 += txt(3.05, 5.95, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(3.05, 5.45, '18.00 m²', 11, '#a16207', '600') + txt(3.05, 5.00, 'R ~5.0 m × S 4.35 m', 9.5, '#0369a1', '600');
       f2 += txt(0.70, 10.37, 'LỐI ĐI (R 1.00 m · 4.84 m²)', 9.5, '#475569', '600', -90);
       f2 += txt(3.10, 10.05, 'PHÒNG NGỦ 3', 12, '#9d174d') + txt(3.10, 9.50, '10.61 m²', 11, '#be185d', '600') + txt(3.10, 8.95, 'R ~3.5 m × S 3.01 m', 9.5, '#0369a1', '600');

@@ -98,7 +98,7 @@
             return;
           }
           if (box.min.y > 6.8) layers.roof.push(obj);
-          else if (box.min.y > 3.65) layers.f2.push(obj);
+          else if (box.min.y > 3.65 || /^((San_BT|Dam)_ban_cong|Ong_thoat)/.test(obj.name)) layers.f2.push(obj); // ban công thấp hơn sàn T2 15 cm
         });
         resolve();
       }, undefined, reject);
