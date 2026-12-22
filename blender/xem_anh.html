@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện ảnh — BuilderHouse</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 72px 20px 32px;
+    }
+    #ui {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    button {
+      background: rgba(30, 41, 59, 0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+    button:hover { background: #2563eb; border-color: #60a5fa; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #e2e8f0; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; max-width: 1400px; margin: 0 auto;
+    }
+    .card {
+      background: #1e293b; border-radius: 12px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08); transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #60a5fa; }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card .cap { padding: 10px 12px; font-size: 13px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #lightbox {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.92);
+      display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    #lbCap { margin-top: 12px; font-size: 14px; color: #cbd5e1; }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%); font-size: 26px;
+      background: rgba(30, 41, 59, 0.85); width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #lbPrev { left: 16px; }
+    #lbNext { right: 16px; }
+    #lbClose { position: fixed; top: 16px; right: 16px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <button onclick="location.href='./xem_v4.html'">Xem V4</button>
+    <button onclick="location.href='./xem_v5.html'">Xem V5</button>
+    <button onclick="location.href='./xem_v6.html'">So sánh V6</button>
+  </div>
+
+  <div style="max-width:1400px;margin:0 auto;">
+    <h1>Thư viện ảnh (10 ảnh)</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="lightbox" onclick="if(event.target===this) closeLB()">
+    <button id="lbClose" onclick="closeLB()">✕</button>
+    <button id="lbPrev" class="lb-nav" onclick="step(-1)">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <div id="lbCap"></div>
+    <button id="lbNext" class="lb-nav" onclick="step(1)">›</button>
+  </div>
+
+  <script>
+    const IMAGES = [
+      'Pho\u0300ng kha\u0301ch no\u0302\u0301i lie\u0302\u0300n be\u0302\u0301p xanh-1.png',
+      '0ac968e7-10cb-4443-ae6c-6e7709e906a8.png',
+      '486c7cf3-3bc1-475c-964d-36fa762429d3.png',
+      '79e533e5-bac0-4106-92d7-67f899b97c3b.png',
+      '7b78392f-4de9-46f3-88bb-42b8960fe468.png',
+      '8284f35d-8f0d-4c46-9d2a-d71fc59d65a5.png',
+      '97998688-9c76-43e5-b792-5e4017aba026 (1).png',
+      'b4c398cf-4dcf-42dc-a030-7bb734bf13d5.png',
+      'c512d64c-bb3e-4c7b-8ebb-cc0ca1482a53.png',
+      'f8a148e0-9c03-4d02-a278-036fdbe242cb.png'
+    ];
+    let cur = 0;
+    const grid = document.getElementById('grid');
+    IMAGES.forEach((name, i) => {
+      const url = '../image/' + encodeURIComponent(name);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${url}" loading="lazy" alt="${name}" /><div class="cap">${i + 1}. ${name}</div>`;
+      card.onclick = () => openLB(i);
+      grid.appendChild(card);
+    });
+    function openLB(i) {
+      cur = (i + IMAGES.length) % IMAGES.length;
+      document.getElementById('lbImg').src = '../image/' + encodeURIComponent(IMAGES[cur]);
+      document.getElementById('lbCap').textContent = `${cur + 1} / ${IMAGES.length} — ${IMAGES[cur]}`;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLB() { document.getElementById('lightbox').classList.remove('open'); }
+    function step(d) { openLB(cur + d); }
+    window.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+  </script>
+</body>
+</html>
