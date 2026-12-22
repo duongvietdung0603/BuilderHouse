@@ -136,22 +136,23 @@
     <div class="spec-row"><span>Sân sau</span><span>8.12 m²</span></div>
 
     <h3>Diện tích phòng — Tầng 1</h3>
-    <div class="spec-row"><span>Phòng khách</span><span>≈ 15.5 m²</span></div>
-    <div class="spec-row"><span>Bếp + ăn</span><span>≈ 16.4 m²</span></div>
-    <div class="spec-row"><span>Cầu thang + lối đi quanh</span><span>≈ 6.4 m²</span></div>
+    <div class="spec-row"><span>Phòng khách</span><span>≈ 12.5 m²</span></div>
+    <div class="spec-row"><span>Bếp + ăn</span><span>≈ 21.4 m²</span></div>
+    <div class="spec-row"><span>Cầu thang chữ L (chiếm sàn)</span><span>≈ 4.5 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 1</span><span>14.28 m²</span></div>
     <div class="spec-row"><span>WC 1</span><span>5.34 m²</span></div>
     <div class="spec-row"><span>Lối đi (cạnh trái)</span><span>6.70 m²</span></div>
-    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T1</span><span>≈ 64.6 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T1</span><span>≈ 64.7 m²</span></div>
 
     <h3>Diện tích phòng — Tầng 2</h3>
-    <div class="spec-row"><span>Không gian thờ</span><span>16.91 m²</span></div>
+    <div class="spec-row"><span>Không gian thờ</span><span>20.10 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 2</span><span>19.64 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 3</span><span>10.61 m²</span></div>
     <div class="spec-row"><span>WC 2</span><span>5.34 m²</span></div>
     <div class="spec-row"><span>Lối đi 2</span><span>4.84 m²</span></div>
+    <div class="spec-row"><span>Lỗ thang chữ L</span><span>3.79 m²</span></div>
     <div class="spec-row"><span>Ban công</span><span>17.54 m²</span></div>
-    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 57.3 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 60.5 m²</span></div>
 
     <h3>Kích thước khu đất</h3>
     <div class="spec-row"><span>Mặt tiền (rộng trước)</span><span>6.00 m</span></div>
@@ -310,24 +311,23 @@
       // Sân trước & sân sau
       f1 += poly([[0, 0], [6.00, 0], [xR(3.00), 3.00], [0, 3.00]], '#fef3c7', '#cbd5e1', 1);
       f1 += poly([[0, 17.96], [xR(17.96), 17.96], [3.96, 19.96], [0, 19.96]], '#dcfce7', '#cbd5e1', 1);
-      // Các phòng Tầng 1
+      // Các phòng Tầng 1 (khách + bếp liền nhau, không tường ngăn)
       f1 += poly([[0.20, 3.20], [xR(3.20) - 0.20, 3.20], [xR(6.15) - 0.20, 6.15], [0.20, 6.15]], '#fffbeb', 'none'); // Phòng khách
-      f1 += poly([[0.20, 6.15], [xR(6.15) - 0.20, 6.15], [xR(7.95) - 0.20, 7.95], [0.20, 7.95]], '#f8fafc', 'none'); // Cầu thang
-      f1 += poly([[0.20, 7.95], [xR(7.95) - 0.20, 7.95], [xR(11.06) - 0.20, 11.06], [0.20, 11.06]], '#f0fdf4', 'none'); // Bếp + ăn
+      f1 += poly([[0.20, 6.15], [xR(6.15) - 0.20, 6.15], [xR(11.06) - 0.20, 11.06], [0.20, 11.06]], '#f0fdf4', 'none'); // Bếp + ăn
+      f1 += line(1.10, 6.15, xR(6.15) - 0.20, 6.15, '#94a3b8', 1.2, '5,4');
       f1 += rect(0.20, 11.06, 1.20, 17.76, '#f1f5f9'); // Lối đi
       f1 += poly([[1.30, 11.16], [xR(11.16) - 0.20, 11.16], [xR(12.79) - 0.20, 12.79], [1.30, 12.79]], '#e0f2fe', 'none'); // WC 1
       f1 += poly([[1.30, 12.89], [xR(12.89) - 0.20, 12.89], [xR(17.76) - 0.20, 17.76], [1.30, 17.76]], '#fef2f2', 'none'); // PN 1
-      // Bậc cầu thang chữ L (đi từ bếp dọc tường trái ra cửa chính rồi rẽ lên tầng)
-      f1 += rect(0.20, 4.50, 1.10, 8.40, '#e2e8f0', '#64748b', 1.2);
-      f1 += rect(1.10, 4.50, 3.26, 5.40, '#e2e8f0', '#64748b', 1.2);
-      for (let i = 0; i < 11; i++) {
-        const sy = 8.40 - i * 0.27;
-        f1 += line(0.20, sy, 1.10, sy, '#94a3b8', 1.2);
-      }
-      for (let i = 0; i < 8; i++) {
-        const sx = 1.10 + i * 0.27;
-        f1 += line(sx, 4.50, sx, 5.40, '#94a3b8', 1.2);
-      }
+      // Cầu thang chữ L: vế 1 dọc tường trái (từ bếp ra trước), chiếu nghỉ ở góc mặt tiền, vế 2 dọc tường mặt tiền
+      f1 += rect(0.20, 4.10, 1.10, 8.15, '#e2e8f0', '#475569', 1.4);
+      f1 += rect(0.20, 3.20, 1.10, 4.10, '#cbd5e1', '#475569', 1.4);
+      f1 += rect(1.10, 3.20, 1.91, 4.10, '#e2e8f0', '#475569', 1.4);
+      for (let i = 1; i < 15; i++) f1 += line(0.20, 8.15 - i * 0.27, 1.10, 8.15 - i * 0.27, '#94a3b8', 1);
+      for (let j = 1; j < 3; j++) f1 += line(1.10 + j * 0.27, 3.20, 1.10 + j * 0.27, 4.10, '#94a3b8', 1);
+      f1 += `<defs><marker id="arUp1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/></marker></defs>`;
+      f1 += `<polyline points="${px(0.65)},${py(8.05)} ${px(0.65)},${py(3.65)} ${px(1.80)},${py(3.65)}" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arUp1)"/>`;
+      f1 += txt(0.42, 6.10, 'VẾ 1 · 15 bậc · 4.05 m', 9, '#334155', '700', -90);
+      f1 += txt(0.65, 8.45, 'CHÂN THANG', 8.5, '#dc2626', '700');
       // Tường bao Tầng 1
       f1 += poly([[0, 3.00], [xR(3.00), 3.00], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
       // Tường ngăn Tầng 1
@@ -339,9 +339,9 @@
       f1 += line(1.60, 0.00, 4.40, 0.00, '#f59e0b', 5); // Cổng
       // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 1
       f1 += txt(2.90, 1.75, 'SÂN TRƯỚC', 12, '#92400e') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#b45309', '600');
-      f1 += txt(2.85, 5.10, 'PHÒNG KHÁCH', 13) + txt(2.85, 4.55, '≈ 15.5 m²', 11, '#475569', '600') + txt(2.85, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
-      f1 += txt(2.60, 7.05, 'CẦU THANG (S 1.80 m)', 10, '#334155', '700');
-      f1 += txt(2.80, 9.95, 'BẾP + ĂN', 13) + txt(2.80, 9.40, '≈ 16.4 m²', 11, '#475569', '600') + txt(2.80, 8.85, 'R ~4.8 m × S 3.11 m', 9.5, '#0369a1', '600');
+      f1 += txt(3.20, 5.30, 'PHÒNG KHÁCH', 13) + txt(3.20, 4.80, '≈ 12.5 m²', 11, '#475569', '600') + txt(3.20, 4.35, 'R ~4.2 m × S 2.95 m', 9.5, '#0369a1', '600');
+      f1 += txt(3.20, 9.20, 'BẾP + ĂN', 13) + txt(3.20, 8.70, '≈ 21.4 m²', 11, '#475569', '600') + txt(3.20, 8.25, 'R ~4.7 m × S 4.91 m', 9.5, '#0369a1', '600');
+      f1 += txt(3.20, 6.40, 'ranh giới khách / bếp (không tường)', 8, '#64748b', '500');
       f1 += txt(0.70, 14.40, 'LỐI ĐI (R 1.00 m · 6.70 m²)', 9.5, '#475569', '600', -90);
       f1 += txt(2.95, 12.28, 'WC 1 (5.34 m²)', 11, '#0369a1') + txt(2.95, 11.72, 'R ~3.3 m × S 1.63 m', 9.5, '#0284c7', '600');
       f1 += txt(2.90, 15.80, 'PHÒNG NGỦ 1', 13, '#991b1b') + txt(2.90, 15.25, '14.28 m²', 11, '#b91c1c', '600') + txt(2.90, 14.70, 'R ~2.9 m × S 4.87 m', 9.5, '#0369a1', '600');
@@ -349,8 +349,7 @@
       // Kích thước tường-tới-tường từng đoạn (bên phải)
       f1 += dimSeg(6.30, 0.00, 3.00, '3.00m');
       f1 += dimSeg(6.30, 3.20, 6.15, '2.95m');
-      f1 += dimSeg(6.30, 6.15, 7.95, '1.80m');
-      f1 += dimSeg(6.30, 7.95, 11.06, '3.11m');
+      f1 += dimSeg(6.30, 6.15, 11.06, '4.91m');
       f1 += dimSeg(6.30, 11.16, 12.79, '1.63m');
       f1 += dimSeg(6.30, 12.89, 17.76, '4.87m');
       f1 += dimSeg(6.30, 17.96, 19.96, '2.00m');
@@ -367,11 +366,18 @@
       f2 += poly([[1.30, 8.05], [xR(8.05) - 0.20, 8.05], [xR(11.06) - 0.20, 11.06], [1.30, 11.06]], '#fdf2f8', 'none'); // PN 3
       f2 += poly([[1.30, 11.16], [xR(11.16) - 0.20, 11.16], [xR(12.79) - 0.20, 12.79], [1.30, 12.79]], '#e0f2fe', 'none'); // WC 2
       f2 += poly([[0.20, 12.89], [xR(12.89) - 0.20, 12.89], [xR(17.76) - 0.20, 17.76], [0.20, 17.76]], '#eff6ff', 'none'); // PN 2
-      // Lỗ thông tầng cầu thang chữ L
-      f2 += rect(0.20, 4.50, 1.10, 8.40, '#e2e8f0', '#64748b', 1.2);
-      f2 += rect(1.10, 4.50, 3.26, 5.40, '#e2e8f0', '#64748b', 1.2);
-      // Bàn thờ bên tường xéo phải
-      f2 += rect(4.55, 3.70, 5.30, 5.20, '#991b1b', '#7f1d1d', 1);
+      // Lỗ thông tầng chữ L (trên vế 1 + chiếu nghỉ + vế 2)
+      f2 += rect(0.20, 3.20, 1.10, 6.60, '#e2e8f0', '#64748b', 1.2);
+      f2 += rect(1.10, 3.20, 1.91, 4.10, '#e2e8f0', '#64748b', 1.2);
+      // Lan can lỗ thang (để trống cạnh x = 1.91 m là chỗ bước lên sàn)
+      f2 += line(1.12, 4.12, 1.12, 6.62, '#7c2d12', 3);
+      f2 += line(0.20, 6.62, 1.12, 6.62, '#7c2d12', 3);
+      f2 += line(1.12, 4.12, 1.91, 4.12, '#7c2d12', 3);
+      f2 += line(1.93, 3.20, 1.93, 4.10, '#dc2626', 2, '4,3');
+      f2 += txt(0.65, 4.95, 'LỖ THANG', 9, '#475569', '700', -90);
+      f2 += txt(2.45, 3.62, '▲ lên tới', 8.5, '#dc2626', '700');
+      // Bàn thờ dọc tường xéo phải (lùi sâu để chừa lối ra cửa ban công)
+      f2 += rect(4.35, 5.70, 5.10, 7.20, '#991b1b', '#7f1d1d', 1);
       // Tường bao Tầng 2
       f2 += poly([[0, 3.00], [xR(3.00), 3.00], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
       // Tường ngăn Tầng 2
@@ -384,16 +390,14 @@
       f2 += line(4.35, 3.00, 5.30, 3.00, '#38bdf8', 6); // Cửa ra ban công bên phải
       // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 2
       f2 += txt(2.90, 1.75, 'BAN CÔNG', 13, '#9a3412') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#c2410c', '600');
-      f2 += txt(2.45, 5.10, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(2.45, 4.55, '16.91 m²', 11, '#a16207', '600') + txt(2.45, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
-      f2 += txt(3.15, 7.05, 'LỖ THANG (S 1.80 m)', 9.5, '#475569', '700');
+      f2 += txt(3.05, 5.55, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(3.05, 5.05, '20.10 m²', 11, '#a16207', '600') + txt(3.05, 4.60, 'R ~5.1 m × S 4.75 m', 9.5, '#0369a1', '600');
       f2 += txt(0.70, 10.37, 'LỐI ĐI (R 1.00 m · 4.84 m²)', 9.5, '#475569', '600', -90);
       f2 += txt(3.10, 10.05, 'PHÒNG NGỦ 3', 12, '#9d174d') + txt(3.10, 9.50, '10.61 m²', 11, '#be185d', '600') + txt(3.10, 8.95, 'R ~3.5 m × S 3.01 m', 9.5, '#0369a1', '600');
       f2 += txt(2.95, 12.28, 'WC 2 (5.34 m²)', 11, '#0369a1') + txt(2.95, 11.72, 'R ~3.3 m × S 1.63 m', 9.5, '#0284c7', '600');
       f2 += txt(2.25, 15.80, 'PHÒNG NGỦ 2', 13, '#1e40af') + txt(2.25, 15.25, '19.64 m²', 11, '#2563eb', '600') + txt(2.25, 14.70, 'R ~4.0 m × S 4.87 m', 9.5, '#0369a1', '600');
       // Kích thước tường-tới-tường từng đoạn (bên phải)
       f2 += dimSeg(6.30, 0.00, 3.00, '3.00m');
-      f2 += dimSeg(6.30, 3.20, 6.15, '2.95m');
-      f2 += dimSeg(6.30, 6.15, 7.95, '1.80m');
+      f2 += dimSeg(6.30, 3.20, 7.95, '4.75m');
       f2 += dimSeg(6.30, 8.05, 11.06, '3.01m');
       f2 += dimSeg(6.30, 11.16, 12.79, '1.63m');
       f2 += dimSeg(6.30, 12.89, 17.76, '4.87m');
