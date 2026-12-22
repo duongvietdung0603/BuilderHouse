@@ -77,37 +77,6 @@
     const layers = { roof: [], f2: [] };
     const hidden = { roof: false, f2: false };
 
-    function makeLabel(text, bg) {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 112;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = bg;
-      ctx.beginPath();
-      ctx.roundRect(8, 8, 496, 96, 22);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 42px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, 256, 58);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
-      sp.scale.set(4.6, 1.0, 1);
-      return sp;
-    }
-
-    const lbl4 = makeLabel('V4 · Thang chữ U', 'rgba(30, 58, 138, 0.88)');
-    lbl4.position.set(3.0, 10.6, -2.5);
-    scene.add(lbl4);
-
-    const lbl5 = makeLabel('V5 · Thang chữ L', 'rgba(153, 27, 27, 0.88)');
-    lbl5.position.set(11.0, 10.6, -2.5);
-    scene.add(lbl5);
-
     const loader = new GLTFLoader();
     const loadHouse = (url, offsetX, hideGround) => new Promise((resolve, reject) => {
       loader.load(url, (gltf) => {
@@ -129,7 +98,7 @@
             return;
           }
           if (box.min.y > 6.8) layers.roof.push(obj);
-          else if (box.min.y > 3.65) layers.f2.push(obj);
+          else if (box.min.y > 3.65 || /^((San_BT|Dam)_ban_cong|Ong_thoat)/.test(obj.name)) layers.f2.push(obj); // ban công thấp hơn sàn T2 15 cm
         });
         resolve();
       }, undefined, reject);
@@ -141,7 +110,7 @@
       loadHouse('./nha_2tang_v5.glb', 8.0, true),
     ]).then(() => {
       window.setView('persp');
-      document.getElementById('status').textContent = 'V4 (trái) · khoảng cách 2 m · V5 (phải) — Kéo chuột trái để xoay · Cuộn để zoom';
+      document.getElementById('status').textContent = 'Kéo chuột trái để xoay · Cuộn để zoom · Chuột phải để dịch chuyển';
     }).catch((err) => {
       document.getElementById('status').textContent = 'Lỗi tải file GLB: ' + err.message;
     });

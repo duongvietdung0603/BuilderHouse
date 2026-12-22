@@ -133,26 +133,29 @@
     </div>
     <h3>Diện tích đất & sân</h3>
     <div class="spec-row spec-total"><span>Tổng diện tích đất</span><span>99.40 m²</span></div>
-    <div class="spec-row"><span>Sân trước</span><span>17.54 m²</span></div>
+    <div class="spec-row"><span>Sân trước (3 m ngoài vạch)</span><span>17.54 m²</span></div>
     <div class="spec-row"><span>Sân sau</span><span>8.12 m²</span></div>
 
     <h3>Diện tích phòng — Tầng 1</h3>
-    <div class="spec-row"><span>Phòng khách</span><span>≈ 15.5 m²</span></div>
-    <div class="spec-row"><span>Bếp + ăn</span><span>≈ 16.4 m²</span></div>
-    <div class="spec-row"><span>Cầu thang + lối đi quanh</span><span>≈ 6.4 m²</span></div>
+    <div class="spec-row"><span>Phòng khách</span><span>≈ 13.0 m²</span></div>
+    <div class="spec-row"><span>Bếp + ăn</span><span>≈ 14.4 m²</span></div>
+    <div class="spec-row"><span>Cầu thang + lối đi quanh</span><span>≈ 8.8 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 1</span><span>14.28 m²</span></div>
     <div class="spec-row"><span>WC 1</span><span>5.34 m²</span></div>
     <div class="spec-row"><span>Lối đi (cạnh trái)</span><span>6.70 m²</span></div>
-    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T1</span><span>≈ 64.6 m²</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T1</span><span>≈ 62.5 m²</span></div>
 
     <h3>Diện tích phòng — Tầng 2</h3>
-    <div class="spec-row"><span>Không gian thờ</span><span>16.66 m²</span></div>
+    <div class="spec-row"><span>Không gian thờ</span><span>14.81 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 2</span><span>19.64 m²</span></div>
     <div class="spec-row"><span>Phòng ngủ 3</span><span>10.61 m²</span></div>
     <div class="spec-row"><span>WC 2</span><span>5.34 m²</span></div>
     <div class="spec-row"><span>Lối đi 2</span><span>4.84 m²</span></div>
-    <div class="spec-row"><span>Ban công</span><span>17.54 m²</span></div>
-    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 57.1 m²</span></div>
+    <div class="spec-row"><span>Tai sàn nhà chính (0.40 m)</span><span>2.27 m²</span></div>
+    <div class="spec-row"><span>Ban công (khối riêng 4 cột)</span><span>17.37 m²</span></div>
+    <div class="spec-row"><span>Bậc xuống ban công</span><span>15 cm</span></div>
+    <div class="spec-row"><span>Lan can (tính từ tai sàn / ban công)</span><span>1.10 / 1.25 m</span></div>
+    <div class="spec-row spec-total"><span>Tổng sàn trong nhà T2 (không kể ban công)</span><span>≈ 55.2 m²</span></div>
 
     <h3>Kích thước khu đất</h3>
     <div class="spec-row"><span>Mặt tiền (rộng trước)</span><span>6.00 m</span></div>
@@ -161,10 +164,10 @@
     <div class="spec-row"><span>Cạnh phải (xéo)</span><span>20.06 m</span></div>
 
     <h3>Chiều dài tường nhà</h3>
-    <div class="spec-row"><span>Mặt tiền nhà (tại y=3m)</span><span>5.69 m</span></div>
+    <div class="spec-row"><span>Mặt tiền nhà (tại y=3.40m)</span><span>5.65 m</span></div>
     <div class="spec-row"><span>Mặt hậu nhà (tại y=17.96m)</span><span>4.16 m</span></div>
-    <div class="spec-row"><span>Tường trái (thẳng)</span><span>14.96 m</span></div>
-    <div class="spec-row"><span>Tường phải (xéo)</span><span>15.04 m</span></div>
+    <div class="spec-row"><span>Tường trái (thẳng)</span><span>14.56 m</span></div>
+    <div class="spec-row"><span>Tường phải (xéo)</span><span>14.64 m</span></div>
   </div>
   <div id="status">Đang tải nha_2tang_v4.glb...</div>
 
@@ -216,7 +219,7 @@
         box.setFromObject(obj);
         // Trong Three.js (Y hướng lên): Mái > 6.8m, Tầng 2 > 3.65m
         if (box.min.y > 6.8) layers.roof.push(obj);
-        else if (box.min.y > 3.65) layers.f2.push(obj);
+        else if (box.min.y > 3.65 || /^((San_BT|Dam)_ban_cong|Ong_thoat)/.test(obj.name)) layers.f2.push(obj); // ban công thấp hơn sàn T2 15 cm
       });
 
       window.setView('persp');
@@ -306,13 +309,22 @@
         dimH(0, 3.96, 20.55, '3.96 m (Mặt hậu)') +
         dimV(-0.65, 0, 19.96, '19.96 m (Chiều sâu đất)');
 
+      // Vạch 3 m, tai sàn 0.40 m, ban công 4 cột tách rời (khe 3 cm)
+      const cot4 = (fill) => {
+        const y0 = 2.67, y1 = 2.97;
+        return rect(0, 0, 0.30, 0.30, fill) + rect(0, y0, 0.30, y1, fill) +
+          poly([[5.70, 0], [6.00, 0], [xR(0.30), 0.30], [xR(0.30) - 0.30, 0.30]], fill, 'none') +
+          poly([[xR(y0) - 0.30, y0], [xR(y0), y0], [xR(y1), y1], [xR(y1) - 0.30, y1]], fill, 'none');
+      };
+      const vach3m = () => line(-0.25, 3.00, 6.05, 3.00, '#dc2626', 1.6, '6,3');
+
       // --- TẦNG 1 ---
       let f1 = baseLot();
       // Sân trước & sân sau
-      f1 += poly([[0, 0], [6.00, 0], [xR(3.00), 3.00], [0, 3.00]], '#fef3c7', '#cbd5e1', 1);
+      f1 += poly([[0, 0], [6.00, 0], [xR(3.40), 3.40], [0, 3.40]], '#fef3c7', '#cbd5e1', 1);
       f1 += poly([[0, 17.96], [xR(17.96), 17.96], [3.96, 19.96], [0, 19.96]], '#dcfce7', '#cbd5e1', 1);
       // Các phòng Tầng 1
-      f1 += poly([[0.20, 3.20], [xR(3.20) - 0.20, 3.20], [xR(6.15) - 0.20, 6.15], [0.20, 6.15]], '#fffbeb', 'none'); // Phòng khách
+      f1 += poly([[0.20, 3.60], [xR(3.60) - 0.20, 3.60], [xR(6.15) - 0.20, 6.15], [0.20, 6.15]], '#fffbeb', 'none'); // Phòng khách
       f1 += poly([[0.20, 6.15], [xR(6.15) - 0.20, 6.15], [xR(7.95) - 0.20, 7.95], [0.20, 7.95]], '#f8fafc', 'none'); // Cầu thang
       f1 += poly([[0.20, 7.95], [xR(7.95) - 0.20, 7.95], [xR(11.06) - 0.20, 11.06], [0.20, 11.06]], '#f0fdf4', 'none'); // Bếp + ăn
       f1 += rect(0.20, 11.06, 1.20, 17.76, '#f1f5f9'); // Lối đi
@@ -326,40 +338,46 @@
       }
       f1 += poly([[3.68, 6.15], [xR(6.15) - 0.20, 6.15], [xR(7.95) - 0.20, 7.95], [3.68, 7.95]], '#e2e8f0', '#94a3b8', 1);
       // Tường bao Tầng 1
-      f1 += poly([[0, 3.00], [xR(3.00), 3.00], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
+      f1 += poly([[0, 3.40], [xR(3.40), 3.40], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
+      // Tường kín nối nhà chính tới sát cột ban công (khe mềm 3 cm)
+      f1 += line(0.10, 3.00, 0.10, 3.40, '#0f172a', 9) + line(xR(3.00) - 0.10, 3.00, xR(3.40) - 0.10, 3.40, '#0f172a', 9);
       // Tường ngăn Tầng 1
       f1 += line(1.25, 11.06, 1.25, 17.85, '#1e293b', 3);
       f1 += line(1.25, 11.11, xR(11.11) - 0.1, 11.11, '#1e293b', 3);
       f1 += line(1.25, 12.84, xR(12.84) - 0.1, 12.84, '#1e293b', 3);
       // Cửa chính & cổng
-      f1 += line(1.85, 3.00, 5.15, 3.00, '#38bdf8', 6); // Cửa chính 4 cánh
+      f1 += line(1.85, 3.40, 5.15, 3.40, '#38bdf8', 6); // Cửa chính 4 cánh
+      f1 += cot4('#ea580c') + vach3m() + txt(2.90, 2.78, '4 cột ban công riêng · vạch 3 m', 8.5, '#dc2626', '700');
       f1 += line(1.60, 0.00, 4.40, 0.00, '#f59e0b', 5); // Cổng
       // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 1
       f1 += txt(2.90, 1.75, 'SÂN TRƯỚC', 12, '#92400e') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#b45309', '600');
-      f1 += txt(2.85, 5.10, 'PHÒNG KHÁCH', 13) + txt(2.85, 4.55, '≈ 15.5 m²', 11, '#475569', '600') + txt(2.85, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
+      f1 += txt(2.85, 5.40, 'PHÒNG KHÁCH', 13) + txt(2.85, 4.85, '≈ 13.0 m²', 11, '#475569', '600') + txt(2.85, 4.30, 'R ~5.1 m × S 2.55 m', 9.5, '#0369a1', '600');
       f1 += txt(2.60, 7.05, 'CẦU THANG (S 1.80 m)', 10, '#334155', '700');
-      f1 += txt(2.80, 9.95, 'BẾP + ĂN', 13) + txt(2.80, 9.40, '≈ 16.4 m²', 11, '#475569', '600') + txt(2.80, 8.85, 'R ~4.8 m × S 3.11 m', 9.5, '#0369a1', '600');
+      f1 += txt(2.80, 9.95, 'BẾP + ĂN', 13) + txt(2.80, 9.40, '≈ 14.4 m²', 11, '#475569', '600') + txt(2.80, 8.85, 'R ~4.8 m × S 3.11 m', 9.5, '#0369a1', '600');
       f1 += txt(0.70, 14.40, 'LỐI ĐI (R 1.00 m · 6.70 m²)', 9.5, '#475569', '600', -90);
       f1 += txt(2.95, 12.28, 'WC 1 (5.34 m²)', 11, '#0369a1') + txt(2.95, 11.72, 'R ~3.3 m × S 1.63 m', 9.5, '#0284c7', '600');
       f1 += txt(2.90, 15.80, 'PHÒNG NGỦ 1', 13, '#991b1b') + txt(2.90, 15.25, '14.28 m²', 11, '#b91c1c', '600') + txt(2.90, 14.70, 'R ~2.9 m × S 4.87 m', 9.5, '#0369a1', '600');
       f1 += txt(2.05, 19.20, 'SÂN SAU', 11, '#166534') + txt(2.05, 18.65, '8.12 m² · sâu 2.00 m', 10, '#15803d', '600');
       // Kích thước tường-tới-tường từng đoạn (bên phải)
       f1 += dimSeg(6.30, 0.00, 3.00, '3.00m');
-      f1 += dimSeg(6.30, 3.20, 6.15, '2.95m');
+      f1 += dimSeg(6.30, 3.00, 3.40, '0.40m');
+      f1 += dimSeg(6.30, 3.60, 6.15, '2.55m');
       f1 += dimSeg(6.30, 6.15, 7.95, '1.80m');
       f1 += dimSeg(6.30, 7.95, 11.06, '3.11m');
       f1 += dimSeg(6.30, 11.16, 12.79, '1.63m');
       f1 += dimSeg(6.30, 12.89, 17.76, '4.87m');
       f1 += dimSeg(6.30, 17.96, 19.96, '2.00m');
-      f1 += dimV(7.25, 3.00, 17.96, '14.96 m (Thân nhà)');
+      f1 += dimV(7.25, 3.40, 17.96, '14.56 m (Thân nhà)');
       document.getElementById('svgF1').innerHTML = f1;
 
       // --- TẦNG 2 ---
       let f2 = baseLot();
       // Ban công trước
-      f2 += poly([[0, 0], [6.00, 0], [xR(3.00), 3.00], [0, 3.00]], '#ffedd5', '#ea580c', 2.5);
+      f2 += poly([[0, 0], [6.00, 0], [xR(2.97), 2.97], [0, 2.97]], '#ffedd5', '#ea580c', 2.5);
+      f2 += poly([[0, 3.00], [xR(3.00), 3.00], [xR(3.40), 3.40], [0, 3.40]], '#ddd6fe', '#7c3aed', 1.2); // Tai sàn nhà chính
+      f2 += cot4('rgba(234,88,12,0.45)') + vach3m() + txt(2.90, 3.17, 'TAI SÀN 0.40 m', 8.5, '#5b21b6', '700');
       // Các phòng Tầng 2
-      f2 += poly([[0.20, 3.20], [xR(3.20) - 0.20, 3.20], [xR(7.95) - 0.20, 7.95], [0.20, 7.95]], '#fefce8', 'none'); // Phòng thờ
+      f2 += poly([[0.20, 3.60], [xR(3.60) - 0.20, 3.60], [xR(7.95) - 0.20, 7.95], [0.20, 7.95]], '#fefce8', 'none'); // Phòng thờ
       f2 += rect(0.20, 7.95, 1.20, 12.79, '#f1f5f9'); // Lối đi 2
       f2 += poly([[1.30, 8.05], [xR(8.05) - 0.20, 8.05], [xR(11.06) - 0.20, 11.06], [1.30, 11.06]], '#fdf2f8', 'none'); // PN 3
       f2 += poly([[1.30, 11.16], [xR(11.16) - 0.20, 11.16], [xR(12.79) - 0.20, 12.79], [1.30, 12.79]], '#e0f2fe', 'none'); // WC 2
@@ -367,20 +385,20 @@
       // Lỗ thông tầng cầu thang (thẳng hàng với cầu thang T1: 6.15 -> 7.95)
       f2 += poly([[1.20, 6.15], [xR(6.15) - 0.20, 6.15], [xR(7.95) - 0.20, 7.95], [1.20, 7.95]], '#e2e8f0', '#64748b', 1.2, '4,3');
       // Bàn thờ bên tường xéo phải
-      f2 += rect(4.55, 3.70, 5.30, 5.20, '#991b1b', '#7f1d1d', 1);
+      f2 += poly([[4.68, 4.10], [5.33, 4.10], [5.18, 5.60], [4.53, 5.60]], '#991b1b', '#7f1d1d', 1);
       // Tường bao Tầng 2
-      f2 += poly([[0, 3.00], [xR(3.00), 3.00], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
+      f2 += poly([[0, 3.40], [xR(3.40), 3.40], [xR(17.96), 17.96], [0, 17.96]], 'none', '#0f172a', 5);
       // Tường ngăn Tầng 2
       f2 += line(1.25, 7.95, 1.25, 12.84, '#1e293b', 3);
       f2 += line(1.25, 8.00, xR(8.00) - 0.1, 8.00, '#1e293b', 3);
       f2 += line(1.25, 11.11, xR(11.11) - 0.1, 11.11, '#1e293b', 3);
       f2 += line(0.20, 12.84, xR(12.84) - 0.1, 12.84, '#1e293b', 3);
       // Cửa ban công & cửa sổ mặt tiền T2
-      f2 += line(0.35, 3.00, 1.30, 3.00, '#38bdf8', 6); // Cửa ra ban công
-      f2 += line(1.80, 3.00, 4.40, 3.00, '#0ea5e9', 6); // Cửa sổ mặt tiền
+      f2 += line(0.35, 3.40, 1.30, 3.40, '#38bdf8', 6); // Cửa ra ban công
+      f2 += line(1.80, 3.40, 4.40, 3.40, '#0ea5e9', 6); // Cửa sổ mặt tiền
       // Nhãn, kích thước lòng nhà (R × S) & diện tích Tầng 2
-      f2 += txt(2.90, 1.75, 'BAN CÔNG', 13, '#9a3412') + txt(2.90, 1.20, '17.54 m² · sâu 3.00 m', 10, '#c2410c', '600');
-      f2 += txt(2.45, 5.10, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(2.45, 4.55, '16.66 m²', 11, '#a16207', '600') + txt(2.45, 4.00, 'R ~5.1 m × S 2.95 m', 9.5, '#0369a1', '600');
+      f2 += txt(2.90, 1.75, 'BAN CÔNG (KHỐI RIÊNG)', 12, '#9a3412') + txt(2.90, 1.20, '17.37 m² · sâu 2.97 m · khe hở 3 cm', 10, '#c2410c', '600') + txt(2.90, 0.70, '▼ thấp hơn sàn tầng 2: 15 cm (1 bậc)', 9.5, '#dc2626', '700');
+      f2 += txt(2.45, 5.40, 'KHÔNG GIAN THỜ', 12, '#854d0e') + txt(2.45, 4.85, '14.81 m²', 11, '#a16207', '600') + txt(2.45, 4.30, 'R ~5.1 m × S 2.55 m', 9.5, '#0369a1', '600');
       f2 += txt(3.15, 7.05, 'LỖ THANG (S 1.80 m)', 9.5, '#475569', '700');
       f2 += txt(0.70, 10.37, 'LỐI ĐI (R 1.00 m · 4.84 m²)', 9.5, '#475569', '600', -90);
       f2 += txt(3.10, 10.05, 'PHÒNG NGỦ 3', 12, '#9d174d') + txt(3.10, 9.50, '10.61 m²', 11, '#be185d', '600') + txt(3.10, 8.95, 'R ~3.5 m × S 3.01 m', 9.5, '#0369a1', '600');
@@ -388,12 +406,13 @@
       f2 += txt(2.25, 15.80, 'PHÒNG NGỦ 2', 13, '#1e40af') + txt(2.25, 15.25, '19.64 m²', 11, '#2563eb', '600') + txt(2.25, 14.70, 'R ~4.0 m × S 4.87 m', 9.5, '#0369a1', '600');
       // Kích thước tường-tới-tường từng đoạn (bên phải)
       f2 += dimSeg(6.30, 0.00, 3.00, '3.00m');
-      f2 += dimSeg(6.30, 3.20, 6.15, '2.95m');
+      f2 += dimSeg(6.30, 3.00, 3.40, '0.40m');
+      f2 += dimSeg(6.30, 3.60, 6.15, '2.55m');
       f2 += dimSeg(6.30, 6.15, 7.95, '1.80m');
       f2 += dimSeg(6.30, 8.05, 11.06, '3.01m');
       f2 += dimSeg(6.30, 11.16, 12.79, '1.63m');
       f2 += dimSeg(6.30, 12.89, 17.76, '4.87m');
-      f2 += dimV(7.25, 3.00, 17.96, '14.96 m (Thân nhà)');
+      f2 += dimV(7.25, 3.40, 17.96, '14.56 m (Thân nhà)');
       document.getElementById('svgF2').innerHTML = f2;
     })();
 
