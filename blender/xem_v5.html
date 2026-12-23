@@ -109,6 +109,7 @@
     <button onclick="setView('top')">Từ trên xuống</button>
     <button id="btnRoof" onclick="toggleLayer('roof')">Ẩn Mái</button>
     <button id="btnF2" onclick="toggleLayer('f2')">Ẩn Tầng 2</button>
+    <button id="btnEnv" onclick="toggleLayer('env')">Ẩn Xung quanh</button>
     <button id="btn2D" onclick="toggle2D()">Bản vẽ 2D</button>
     <button id="btnInfo" onclick="toggleInfo()">Thông số</button>
     <button onclick="location.href='./xem_anh.html'">Xem ảnh</button>
@@ -201,8 +202,8 @@
     dir2.position.set(-14, 12, -16);
     scene.add(dir2);
 
-    const layers = { roof: [], f2: [] };
-    const hidden = { roof: false, f2: false };
+    const layers = { roof: [], f2: [], env: [] };
+    const hidden = { roof: false, f2: false, env: false };
 
     const loader = new GLTFLoader();
     loader.load('./nha_2tang_v5.glb', (gltf) => {
@@ -217,6 +218,10 @@
           return;
         }
         if (!obj.isMesh) return;
+        if (obj.name.startsWith('XQ_')) {
+          layers.env.push(obj);
+          return;
+        }
         box.setFromObject(obj);
         // Trong Three.js (Y hướng lên): Mái > 6.8m, Tầng 2 > 3.65m
         if (box.min.y > 6.8) layers.roof.push(obj);
@@ -243,12 +248,18 @@
       controls.update();
     };
 
+    const LAYER_META = {
+      roof: { id: 'btnRoof', label: 'Mái' },
+      f2: { id: 'btnF2', label: 'Tầng 2' },
+      env: { id: 'btnEnv', label: 'Xung quanh' },
+    };
     const applyLayer = (key, hide) => {
       hidden[key] = hide;
       layers[key].forEach((o) => { o.visible = !hide; });
-      const btn = document.getElementById(key === 'roof' ? 'btnRoof' : 'btnF2');
+      const meta = LAYER_META[key];
+      const btn = document.getElementById(meta.id);
       btn.classList.toggle('active', hide);
-      btn.textContent = (hide ? 'Hiện ' : 'Ẩn ') + (key === 'roof' ? 'Mái' : 'Tầng 2');
+      btn.textContent = (hide ? 'Hiện ' : 'Ẩn ') + meta.label;
     };
 
     window.toggleLayer = (key) => {
